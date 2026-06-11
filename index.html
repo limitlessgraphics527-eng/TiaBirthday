@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tia Santana</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',Arial,sans-serif;
+background:
+radial-gradient(circle at top,rgba(212,175,55,.25),transparent 30%),
+linear-gradient(135deg,#000,#121212,#000);
+overflow-x:hidden;
+color:white;
+}
+
+.container{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+position:relative;
+z-index:2;
+}
+
+.password-box,
+.box{
+background:rgba(10,10,10,.95);
+border:2px solid #d4af37;
+border-radius:30px;
+padding:28px;
+max-width:430px;
+width:100%;
+text-align:center;
+box-shadow:
+0 0 25px rgba(212,175,55,.25),
+0 0 70px rgba(212,175,55,.15);
+}
+
+.box{
+display:none;
+}
+
+h1{
+color:#d4af37;
+margin-bottom:12px;
+text-shadow:0 0 15px rgba(212,175,55,.4);
+}
+
+.password-photo{
+width:100%;
+max-height:420px;
+object-fit:cover;
+border-radius:20px;
+border:2px solid #d4af37;
+margin:15px 0;
+}
+
+p{
+color:#ddd;
+margin-bottom:15px;
+}
+
+input{
+width:85%;
+padding:12px;
+border-radius:12px;
+border:1px solid #d4af37;
+background:black;
+color:white;
+font-size:16px;
+text-align:center;
+outline:none;
+}
+
+input:focus{
+box-shadow:0 0 12px #d4af37;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:15px;
+background:linear-gradient(135deg,#f7d774,#d4af37);
+color:black;
+font-weight:bold;
+cursor:pointer;
+font-size:15px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+video{
+width:100%;
+border-radius:18px;
+margin-top:15px;
+border:2px solid #d4af37;
+}
+
+audio{
+width:100%;
+margin-top:10px;
+}
+
+.brand{
+margin-top:18px;
+font-size:13px;
+color:#999;
+}
+
+.brand span{
+color:#d4af37;
+font-weight:bold;
+}
+
+.float{
+position:fixed;
+bottom:-40px;
+font-size:24px;
+pointer-events:none;
+z-index:0;
+animation:floatUp linear infinite;
+opacity:.8;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:.8;
+}
+
+100%{
+transform:translateY(-120vh) rotate(180deg);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+function createFloat(){
+
+const item=document.createElement("div");
+
+const icons=[
+"✨",
+"⭐",
+"🖤",
+"💛"
+];
+
+item.className="float";
+
+item.innerHTML=
+icons[Math.floor(Math.random()*icons.length)];
+
+item.style.left=Math.random()*100+"vw";
+
+item.style.animationDuration=
+(6+Math.random()*6)+"s";
+
+document.body.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},12000);
+
+}
+
+setInterval(createFloat,800);
+</script>
+
+<div class="container">
+
+<div class="password-box" id="passwordBox">
+
+<h1>Happy Birthday Tia Santana 🖤✨</h1>
+
+<img
+src="photo.jpg"
+class="password-photo"
+alt="Birthday Photo"
+>
+
+<p>
+A special birthday surprise is waiting for you ✨
+</p>
+
+<input
+type="password"
+id="passwordInput"
+placeholder="Enter Password"
+>
+
+<br>
+
+<button onclick="unlock()">
+Unlock My Surprise 🖤
+</button>
+
+<p id="error" style="color:#ff4d4d;"></p>
+
+</div>
+
+<div class="box" id="contentBox">
+
+<h1>Happy Birthday Tia Santana 🎂</h1>
+
+<audio
+id="birthdayAudio"
+controls
+preload="auto"
+>
+<source src="audio.mp3" type="audio/mpeg">
+</audio>
+
+<video
+id="bdayVideo"
+controls
+playsinline
+muted
+loop
+>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<button onclick="replaySurprise()">
+Replay Surprise ✨
+</button>
+
+<div class="brand">
+Created by
+<span>Limitless Graphics by Thea</span>
+</div>
+
+</div>
+
+</div>
+
+<script>
+const correctPassword="Birthdaygirl";
+
+function unlock(){
+
+const input=
+document.getElementById("passwordInput").value.trim();
+
+const video=
+document.getElementById("bdayVideo");
+
+const audio=
+document.getElementById("birthdayAudio");
+
+const error=
+document.getElementById("error");
+
+if(input===correctPassword){
+
+document.getElementById("passwordBox").style.display="none";
+
+document.getElementById("contentBox").style.display="block";
+
+audio.currentTime=0;
+audio.volume=1;
+audio.muted=false;
+
+video.currentTime=0;
+video.muted=true;
+video.loop=true;
+
+audio.play()
+.then(()=>{
+
+video.play().catch(()=>{});
+
+})
+.catch((err)=>{
+
+console.log(err);
+
+alert(
+"Audio could not autoplay. Press play on the audio bar."
+);
+
+video.play().catch(()=>{});
+
+});
+
+error.innerText="";
+
+}else{
+
+error.innerText="Wrong password";
+
+}
+
+}
+
+function replaySurprise(){
+
+const video=
+document.getElementById("bdayVideo");
+
+const audio=
+document.getElementById("birthdayAudio");
+
+audio.currentTime=0;
+audio.volume=1;
+audio.muted=false;
+
+video.currentTime=0;
+video.muted=true;
+video.loop=true;
+
+audio.play().catch(()=>{});
+
+video.play().catch(()=>{});
+
+}
+</script>
+
+</body>
+</html>
